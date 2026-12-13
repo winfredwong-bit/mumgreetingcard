@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F3EC" />
+  <title>每日生活提醒長輩圖</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.7.8/lunar.min.js" defer></script>
+  <script src="data/hk-holidays.js" defer></script>
+  <script src="data/reminders.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- 頂部兩個風格切換大按鈕 -->
+    <nav class="style-switcher" aria-label="選擇長輩圖風格">
+      <button
+        type="button"
+        id="btn-style-landscape"
+        class="style-btn is-active"
+        data-style="landscape"
+        aria-pressed="true"
+      >
+        清雅山水畫
+      </button>
+      <button
+        type="button"
+        id="btn-style-plush"
+        class="style-btn"
+        data-style="plush"
+        aria-pressed="false"
+      >
+        暖心毛絨公仔
+      </button>
+    </nav>
+
+    <!-- 中間今日長輩圖畫布 -->
+    <section class="card-stage" aria-label="今日生活提醒圖片">
+      <div class="card-frame">
+        <canvas
+          id="greeting-canvas"
+          width="1080"
+          height="1440"
+          role="img"
+          aria-label="今日生活提醒長輩圖預覽"
+        ></canvas>
+      </div>
+    </section>
+
+    <!-- 圖片下方兩個超大清楚按鈕 -->
+    <section class="action-bar" aria-label="圖片操作">
+      <button type="button" id="btn-next" class="action-btn action-btn-secondary">
+        換一句提醒
+      </button>
+      <button type="button" id="btn-save" class="action-btn action-btn-primary">
+        儲存圖片俾朋友
+      </button>
+    </section>
+
+    <p id="save-feedback" class="save-feedback" aria-live="polite"></p>
+  </main>
+</body>
+</html>

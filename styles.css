@@ -1,0 +1,189 @@
+:root {
+  --bg-page: #F6F2EA;
+  --surface: #FFFFFF;
+  --ink-main: #1E1B18;
+  --ink-muted: #5C544B;
+  --brand-primary: #214E40;
+  --brand-primary-active: #183B30;
+  --border-soft: #DCD3C5;
+  --shadow-card: 0 12px 30px rgba(42, 34, 24, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--ink-main);
+  font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "Hiragino Sans CNS", system-ui, -apple-system, sans-serif;
+  line-height: 1.4;
+  min-height: 100dvh;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding:
+    max(14px, env(safe-area-inset-top))
+    16px
+    max(18px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* 頂部風格切換 */
+.style-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.style-btn {
+  appearance: none;
+  min-height: 58px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 2px solid var(--border-soft);
+  background-color: var(--surface);
+  color: var(--ink-main);
+  font-family: inherit;
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.1s ease;
+}
+
+.style-btn:active {
+  transform: scale(0.98);
+}
+
+.style-btn.is-active {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(33, 78, 64, 0.22);
+}
+
+/* 中間長輩圖區域 */
+.card-stage {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.card-frame {
+  width: 100%;
+  max-width: 430px;
+  aspect-ratio: 3 / 4;
+  max-height: min(63dvh, 574px);
+  margin: 0 auto;
+  border-radius: 22px;
+  overflow: hidden;
+  background-color: #EFE9DD;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(110, 95, 76, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#greeting-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+/* 底部兩個超大操作按鈕 */
+.action-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.action-btn {
+  appearance: none;
+  min-height: 64px;
+  padding: 12px 10px;
+  border-radius: 18px;
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.action-btn:active {
+  transform: scale(0.98);
+}
+
+.action-btn-secondary {
+  background-color: var(--surface);
+  color: var(--ink-main);
+  border: 2.5px solid #B8AC99;
+  box-shadow: 0 3px 10px rgba(30, 27, 24, 0.06);
+}
+
+.action-btn-secondary:hover {
+  background-color: #FAF7F1;
+}
+
+.action-btn-primary {
+  background-color: var(--brand-primary);
+  color: #FFFFFF;
+  border: 2.5px solid var(--brand-primary);
+  box-shadow: 0 6px 16px rgba(33, 78, 64, 0.26);
+}
+
+.action-btn-primary:hover {
+  background-color: var(--brand-primary-active);
+  border-color: var(--brand-primary-active);
+}
+
+.action-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* 溫和提示文字（非彈窗） */
+.save-feedback {
+  margin: 0;
+  min-height: 1.4em;
+  text-align: center;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--brand-primary);
+}
+
+/* 超小螢幕微調，確保兩個字行不折斷 */
+@media (max-width: 375px) {
+  .app-shell {
+    padding: 10px 12px 14px;
+    gap: 10px;
+  }
+
+  .style-btn {
+    min-height: 52px;
+    font-size: 1.05rem;
+  }
+
+  .action-btn {
+    min-height: 58px;
+    font-size: 1.08rem;
+  }
+}
